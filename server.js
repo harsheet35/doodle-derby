@@ -5,6 +5,7 @@ import { verify } from "./verify.js";
 const json = (data, status = 200) =>
   Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
 const error = (message, status = 400) => json({ error: message }, status);
+const boardKey = (course, physics) => (physics === 2 ? course + ":v2" : course);
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -42,6 +43,8 @@ export class Derby extends DurableObject {
     const id = searchParams.get("id");
     const today = challenge();
     if (req.method === "GET" && pathname === "/api/board") {
+      const physics = Number(searchParams.get("physics") ?? 1);
+      if (physics !== 1 && physics !== 2) return error("Unknown physics version.");
       const category = searchParams.get("course");
       const daily = category === "daily";
       const course = daily ? today.course : category;
@@ -49,13 +52,14 @@ export class Derby extends DurableObject {
       const rows = sql
         .exec(
           "SELECT board.id,board.name,board.score,races.racer FROM board JOIN races ON races.id=board.id WHERE board.course=? ORDER BY board.score DESC,board.id LIMIT 20",
-          daily ? today.day : course,
+          boardKey(daily ? today.day : course, physics),
         )
         .toArray()
         .map(({ id, name, score, racer }) => ({ id, name, score, body: JSON.parse(racer).body }));
       if (!daily)
         for (const [id, { body, score }] of Object.entries(houses)) {
-          if (body.course === course) rows.push({ id, name: body.name, score, body, house: true });
+          if (body.course === course && body.physics === physics)
+            rows.push({ id, name: body.name, score, body, house: true });
         }
       return json(rows.sort((a, b) => b.score - a.score).slice(0, 20));
     }
@@ -93,10 +97,12 @@ export class Derby extends DurableObject {
     const { course, name } = racer.body;
     if (pathname === "/api/join") {
       const r = room();
+      const host = r && JSON.parse(r.racer).body;
       if (
         !r ||
         r.course !== course ||
-        JSON.parse(r.racer).body.day !== racer.body.day ||
+        host.day !== racer.body.day ||
+        (host.physics ?? 1) !== racer.body.physics ||
         r.guest ||
         r.created + 600000 < Date.now()
       )
@@ -129,7 +135,7 @@ export class Derby extends DurableObject {
     const player = Array.from(
       new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(data.player))),
     ).join(".");
-    const category = racer.body.day ?? course;
+    const category = boardKey(racer.body.day ?? course, racer.body.physics);
     const best = sql
       .exec("SELECT * FROM board WHERE course=? AND player=?", category, player)
       .toArray()[0];

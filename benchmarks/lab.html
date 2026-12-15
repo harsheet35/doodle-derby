@@ -1,0 +1,34 @@
+<article>
+  <h2>Evolution archive</h2>
+  <p>
+    Pick a cell to see a creature race its founder. Each cell holds the fastest design for a joint
+    count and a range of time spent airborne.
+  </p>
+  <div class="labSplit">
+    <div>
+      <strong>Fraction of race airborne</strong>
+      <div id="map"></div>
+    </div>
+    <div>
+      <strong id="lineage">Ancestry</strong>
+      <div id="family"></div>
+    </div>
+  </div>
+</article>
+<dialog id="compare" aria-labelledby="caption">
+  <header>
+    <h2 id="caption">Test race</h2>
+    <button id="closeLab">Close</button>
+  </header>
+  <p id="description"></p>
+  <canvas id="trials" aria-label="Two real-time physics replays"></canvas>
+  <p id="summary"></p>
+  <footer>
+    <button id="again">Replay</button
+    ><input id="scrub" type="range" min="0" max="105" aria-label="Race frame" /><button
+      id="playback"
+    >
+      Pause
+    </button>
+  </footer>
+</dialog>

@@ -76,7 +76,9 @@ if (location.protocol !== "file:") {
     link.hidden = true;
     if (onlineRival || id) return;
     try {
-      const rows = await api("board?course=" + (daily ? "daily" : $("course").value));
+      const rows = await api(
+        "board?physics=" + activePhysics() + "&course=" + (daily ? "daily" : $("course").value),
+      );
       if (n !== request || !rows.length) return;
       const first = rows[0];
       link.textContent =
@@ -97,7 +99,7 @@ if (location.protocol !== "file:") {
     panel.append(select);
     add("p", "Top 20 · Distance in body lengths. Pick a ghost to race.");
     notice.textContent = "Loading records…";
-    api("board?course=" + course, null, signal)
+    api("board?physics=" + activePhysics() + "&course=" + course, null, signal)
       .then((rows) => {
         notice.textContent = rows.length
           ? ""
@@ -121,7 +123,8 @@ if (location.protocol !== "file:") {
   function match(a, b, room) {
     const signal = openPanel("Race day");
     const start = performance.now() + room.start - room.now;
-    const trial = (r) => generations({ ...r.body, replay: r.genes }).next().value;
+    const trial = (r) =>
+      generations({ ...r.body, physics: r.body.physics ?? 1, replay: r.genes }).next().value;
     const h = {
       top: a.body,
       bottom: b.body,
@@ -326,7 +329,7 @@ if (location.protocol !== "file:") {
           room.expires > room.now;
         $("join").hidden = !live;
         banner.textContent =
-          "Beat " +
+          (activePhysics() === 1 ? "Legacy race · Beat " : "Beat ") +
           onlineRival.name +
           " · " +
           lengths(challenger.score) +

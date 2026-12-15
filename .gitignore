@@ -3,3 +3,4 @@ node_modules/
 public/
 generated-engine.mjs
 generated-house.json
+benchmarks/archive.json

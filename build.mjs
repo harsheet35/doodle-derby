@@ -59,21 +59,28 @@ const skeletons = [
   ],
 ];
 const houses = {};
-for (const course of courses) {
-  for (const [name, i, kind, head, shoulders = []] of templates) {
-    const points = normalized(shapes[i].map(([x, y]) => ({ x, y })));
-    const body = {
-      points,
-      edges: skeletons[i],
-      head,
-      kind,
-      shoulders,
-      ring: kind === 2 ? points.map((_, j) => j) : [],
-      name,
-      course,
-    };
-    const { genes, gen, best } = evolve(body, 17, 12 + i * 3);
-    houses["house-" + course + "-" + i] = { body, genes, gen, score: best.score / 130 };
+for (const physics of [1, 2])
+  for (const course of courses) {
+    for (const [name, i, kind, head, shoulders = []] of templates) {
+      const points = normalized(shapes[i].map(([x, y]) => ({ x, y })));
+      const body = {
+        physics,
+        points,
+        edges: skeletons[i],
+        head,
+        kind,
+        shoulders,
+        ring: kind === 2 ? points.map((_, j) => j) : [],
+        name,
+        course,
+      };
+      const { genes, gen, best } = evolve(body, 17, 12 + i * 3);
+      houses[(physics === 1 ? "house-" : "house-v2-") + course + "-" + i] = {
+        body,
+        genes,
+        gen,
+        score: best.score / 130,
+      };
+    }
   }
-}
 writeFileSync("generated-house.json", JSON.stringify(houses));

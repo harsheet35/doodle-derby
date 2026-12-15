@@ -67,7 +67,10 @@ export function verify(data) {
   const seen = new Set([0]);
   for (const a of seen) for (const b of graph[a]) seen.add(b);
   if (seen.size !== points.length) return;
+  const { physics = 1 } = body;
+  if (physics !== 1 && physics !== 2) return;
   const clean = {
+    physics,
     points: points.map(({ x, y }) => ({ x, y })),
     edges,
     course,

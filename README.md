@@ -6,6 +6,10 @@ Draw a leg. Watch the first generation flop around. Give the same body 30 genera
 
 [![A new leg on a crab, followed by a race between generation 1 and generation 30](demo.gif)](https://doodle-derby.baton-lfg.workers.dev/)
 
+## Research branch
+
+[Run the locomotion lab and benchmarks](benchmarks/README.md) to compare spring solvers, test an experimental graph controller on your own drawing and replay evolved body designs. The public game still uses its original physics.
+
 ## What changes when you redraw a leg?
 
 - **Body.** Each stroke adds joints and springs. Shape matching pulls the creature back toward its original drawing. Gravity, friction and slope contact determine how it moves.

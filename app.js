@@ -760,7 +760,7 @@ function fit(play, W, H) {
   );
   play.offset = 28 - left * play.scale;
 }
-function train({ points, edges, course, day, seed }) {
+function train({ points, edges, course, day, seed, physics }) {
   let timer,
     active = true;
   onmessage = (e) => {
@@ -768,7 +768,7 @@ function train({ points, edges, course, day, seed }) {
     active = e.data;
     if (active) next();
   };
-  const stream = generations({ points, edges, course, seed });
+  const stream = generations({ points, edges, course, seed, physics });
   function next() {
     if (!active) return;
     const state = stream.next().value;
@@ -786,14 +786,24 @@ let records = {};
 try {
   records = JSON.parse(localStorage.getItem(recordKey) || "{}");
 } catch {}
+function selectedRival() {
+  return onlineRival ?? racers.find((r) => r.id === $("rival").value);
+}
+function activePhysics() {
+  const saved = selectedRival();
+  return saved ? (saved.body.physics ?? 1) : 2;
+}
+function recordId() {
+  const key = daily?.day ?? $("course").value;
+  return activePhysics() === 1 ? key : key + ":v2";
+}
 function showRecord() {
-  const winner = records[daily?.day ?? $("course").value];
+  const winner = records[recordId()];
   $("record").textContent = winner
     ? "Course record · " + winner.name + " · " + (winner.score / 130).toFixed(2) + " lengths"
     : "";
 }
 $("course").onchange = showRecord;
-showRecord();
 const storageKey = "derby.racers.v1";
 let racers = [],
   rival,
@@ -811,7 +821,12 @@ let onlineRival = null;
 function roster(selected = "") {
   $("rival").replaceChildren(new Option("My first generation", ""));
   for (const racer of racers)
-    $("rival").add(new Option(racer.name + " · Gen " + racer.gen, racer.id));
+    $("rival").add(
+      new Option(
+        racer.name + " · Gen " + racer.gen + (racer.body.physics === 2 ? "" : " · Legacy"),
+        racer.id,
+      ),
+    );
   if (onlineRival) {
     $("rival").add(new Option(onlineRival.name + " · G" + onlineRival.gen, "online"));
     selected = "online";
@@ -821,6 +836,7 @@ function roster(selected = "") {
   $("status").textContent = racers.length + " saved";
 }
 roster();
+$("rival").onchange = setup;
 function setMode(racing) {
   for (const id of ["draw", "tools", "setup", "daily", "hud", "hint"]) $(id).hidden = racing;
   for (const id of ["race", "mode", "exports", "goal"]) $(id).hidden = !racing;
@@ -931,9 +947,9 @@ function render(t) {
     $("result").hidden = false;
     if (mode === "sprint") {
       $("go").disabled = false;
-      const previous = records[model.day ?? model.course]?.score ?? 0;
+      const previous = records[recordId()]?.score ?? 0;
       if (play.best.score > previous) {
-        records[model.day ?? model.course] = { name: model.name, score: play.best.score };
+        records[recordId()] = { name: model.name, score: play.best.score };
         $("result").textContent += " · Record!";
         try {
           localStorage.setItem(recordKey, JSON.stringify(records));
@@ -959,6 +975,7 @@ function run() {
     return;
   }
   model = {
+    physics: activePhysics(),
     name: $("name").value.trim() || "Squiggle",
     course: $("course").value,
     courseName: $("course").selectedOptions[0].text,
@@ -971,12 +988,16 @@ function run() {
     edges,
     ...anatomy(),
   };
-  const saved = onlineRival ?? racers.find((r) => r.id === $("rival").value);
+  const saved = selectedRival();
   rival = saved
     ? {
         ...saved,
-        trial: generations({ ...saved.body, course: model.course, replay: saved.genes }).next()
-          .value,
+        trial: generations({
+          ...saved.body,
+          physics: saved.body.physics ?? 1,
+          course: model.course,
+          replay: saved.genes,
+        }).next().value,
       }
     : null;
   const url = URL.createObjectURL(
