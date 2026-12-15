@@ -1,4 +1,6 @@
 ---
+datasets:
+  - harsheetsingh35/doodle-derby-bodies
 tags:
   - graph-neural-network
   - evolutionary-computation
@@ -8,6 +10,8 @@ tags:
 # Doodle Derby shared controller
 
 Experimental 58-parameter controller for simulated spring bodies in Doodle Derby physics v2. One network produces actions for a variable number of joints and springs. The inputs are points and edges in a normalized 2D coordinate system. This model has no physical robot validation.
+
+[Training code and benchmarks](https://github.com/harsheet35/doodle-derby/tree/physics-v2/benchmarks) · [Dataset](https://huggingface.co/datasets/harsheetsingh35/doodle-derby-bodies)
 
 ## Run a single trial
 

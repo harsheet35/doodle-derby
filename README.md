@@ -8,6 +8,8 @@ Draw a leg. Watch the first generation flop around. Give the same body 30 genera
 
 ## Research branch
 
+[Experimental model](https://huggingface.co/harsheetsingh35/doodle-derby-controller) · [Synthetic dataset](https://huggingface.co/datasets/harsheetsingh35/doodle-derby-bodies)
+
 [Run the locomotion lab and benchmarks](benchmarks/README.md) to compare spring solvers, test an experimental graph controller on your own drawing and replay evolved body designs. The public game still uses its original physics.
 
 ## What changes when you redraw a leg?
