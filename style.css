@@ -1,0 +1,626 @@
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+:root {
+  --ink: #201f30;
+  --paper: #fffef8;
+  --lime: #d6ff55;
+  --violet: #483acf;
+  --line: #d9d8ce;
+  color: var(--ink);
+  font:
+    16px system-ui,
+    sans-serif;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #f7f5eb;
+  background-image:
+    linear-gradient(#61472408 1px, transparent 1px),
+    linear-gradient(90deg, #61472408 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+main {
+  width: min(100% - 24px, 1000px);
+  margin: auto;
+  padding: 14px 0 28px;
+}
+button,
+input,
+select,
+summary {
+  font: inherit;
+  color: inherit;
+  font-weight: 750;
+  font-size: 14px;
+  min-height: 44px;
+  cursor: pointer;
+  letter-spacing: -0.02em;
+}
+button,
+input,
+select {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 13px;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+button:not(:disabled):active {
+  transform: translateY(2px);
+}
+button:focus-visible,
+summary:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--violet);
+  outline-offset: 2px;
+}
+header,
+.logo,
+#league,
+.intro,
+nav,
+.group,
+footer,
+#tools,
+#exports,
+#mode,
+#hud,
+#daily,
+#saved {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+header,
+.intro,
+nav,
+#hud {
+  justify-content: space-between;
+}
+.logo {
+  font-weight: 900;
+  font-size: clamp(17px, 4.7vw, 26px);
+  letter-spacing: -0.045em;
+  font-style: italic;
+  white-space: nowrap;
+}
+.logo span {
+  background: var(--lime);
+  letter-spacing: -0.14em;
+  padding: 0 0.45em 0.15em 0.32em;
+  border: 2px solid;
+  border-radius: 50%;
+  font-style: normal;
+  transform: rotate(-10deg);
+}
+#league,
+.primary,
+#go,
+#rank,
+#host,
+#join {
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 0 3px var(--ink);
+  font-weight: 850;
+}
+#league {
+  font-size: 13px;
+  padding: 5px 10px;
+  gap: 5px;
+}
+.intro {
+  margin: 22px 0 16px;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(31px, 7.9vw, 58px);
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+  font-weight: 900;
+  text-wrap: balance;
+}
+#sub {
+  font-size: clamp(14px, 3.8vw, 17px);
+  font-weight: 520;
+  margin-top: 7px;
+  color: #52505e;
+  line-height: 1.4;
+}
+#daily {
+  background: #ffdc62;
+  border: 2px solid;
+  box-shadow: 0 3px var(--ink);
+  min-height: 54px;
+  width: 100%;
+  text-align: left;
+  gap: 12px;
+  padding: 6px 12px;
+}
+.ticket {
+  font-size: 24px;
+  border-right: 2px dashed #957625;
+  padding-right: 11px;
+}
+#daily strong {
+  font-size: 16px;
+  letter-spacing: -0.035em;
+}
+#daily small {
+  display: block;
+  font:
+    650 12px/1.5 ui-monospace,
+    monospace;
+  letter-spacing: -0.03em;
+}
+#daily > span:last-child {
+  margin-left: auto;
+  font-size: 21px;
+}
+#daily[aria-pressed="true"] {
+  background: var(--lime);
+  color: var(--ink);
+}
+#saved {
+  margin-bottom: 12px;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+#saved select {
+  max-width: 100%;
+}
+section,
+dialog {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 21px;
+  overflow: hidden;
+  box-shadow: 0 5px var(--ink);
+}
+nav {
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+#draw {
+  justify-content: center;
+  gap: 4px;
+}
+.group {
+  gap: 3px;
+}
+.group button,
+#race button,
+#tools button {
+  border-color: transparent;
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 14px;
+}
+.group button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.group button[aria-pressed="true"],
+#mode button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+#tracks svg {
+  width: 24px;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+#tracks button {
+  font-size: 13px;
+  padding: 5px 7px;
+}
+#tracks button[aria-pressed="true"] {
+  color: var(--ink);
+  background: #ece9ff;
+  border-color: #9384f1;
+}
+#tracks button:disabled {
+  opacity: 1;
+}
+#stage {
+  position: relative;
+  background:
+    radial-gradient(#45395629 1px, transparent 1.3px) center/20px 20px,
+    #fffcf4;
+}
+#view {
+  display: block;
+  width: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+#hud {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  pointer-events: none;
+}
+#hud,
+#progress,
+#score,
+#record {
+  font:
+    700 12px ui-monospace,
+    monospace;
+  letter-spacing: -0.035em;
+}
+#target {
+  pointer-events: auto;
+  text-decoration: none;
+  color: #4431a3;
+  padding: 5px;
+  background: #eeeaff;
+  border-radius: 7px;
+}
+#hint {
+  position: absolute;
+  top: 19%;
+  left: calc(50% + 155px);
+  font: bold italic 20px Georgia;
+  color: #5445c4;
+  transform: rotate(6deg);
+  pointer-events: none;
+}
+#hint svg {
+  display: block;
+  width: 82px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  transform: translateX(-37px);
+}
+#result {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-weight: 800;
+  font-size: 14px;
+  text-align: center;
+  border: 2px solid;
+  border-radius: 16px;
+  padding: 3px 10px;
+  background: var(--lime);
+  width: max-content;
+  max-width: 94%;
+  box-shadow: 0 2px var(--ink);
+}
+footer {
+  padding: 9px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+}
+#tools {
+  gap: 0;
+}
+#tools button {
+  font-size: 13px;
+  padding: 5px;
+}
+#msg {
+  flex: 1;
+  font-size: 13px;
+  min-width: 100px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #535161;
+}
+#go,
+#join,
+.primary {
+  background: var(--lime);
+  font-size: 17px;
+  min-height: 50px;
+}
+#go {
+  width: 100%;
+  margin-bottom: 4px;
+}
+#race {
+  gap: 3px;
+}
+#race button {
+  font-size: 13px;
+  padding: 4px 6px;
+}
+#progress {
+  color: #4136ad;
+}
+#score {
+  background: #ffe384;
+  border-radius: 6px;
+  padding: 5px;
+}
+#exports,
+#mode {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 18px;
+}
+#rank,
+#host {
+  flex: 1;
+  min-height: 48px;
+  padding: 5px;
+  font-size: 15px;
+}
+#rank {
+  background: #dcd6ff;
+}
+#join,
+#more {
+  width: 100%;
+}
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+summary::after {
+  content: "+";
+}
+details[open] > summary::after {
+  content: "−";
+}
+#mode {
+  margin: 0 0 15px;
+}
+#mode button {
+  background: var(--paper);
+}
+#goal,
+#note,
+#record {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+#record:not(:empty),
+#note:not(:empty) {
+  margin-top: 16px;
+}
+aside {
+  margin: 10px auto 0;
+  max-width: 670px;
+  line-height: 1.65;
+  font-size: 14px;
+}
+aside summary {
+  color: #565264;
+}
+#invite {
+  padding: 12px 14px;
+  background: #e3deff;
+  border-radius: 12px;
+  margin-top: 16px;
+  font-weight: 650;
+}
+#invite a {
+  color: inherit;
+  margin-left: 10px;
+}
+dialog {
+  width: min(94vw, 570px);
+  color: inherit;
+  padding: 16px;
+  overflow: auto;
+}
+dialog::backdrop {
+  background: #17192da1;
+}
+dialog header {
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--line);
+}
+dialog h2 {
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+}
+dialog p:not(:empty) {
+  margin: 14px 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+dialog input,
+dialog select {
+  width: 100%;
+  margin: 8px 0;
+  background: white;
+  cursor: auto;
+}
+dialog a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+  text-decoration: none;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  min-height: 52px;
+  overflow-wrap: anywhere;
+}
+dialog a span {
+  margin-left: auto;
+  white-space: nowrap;
+  color: var(--violet);
+  font-variant-numeric: tabular-nums;
+}
+dialog a small {
+  font-size: 10px;
+  background: #ffebae;
+  padding: 3px;
+  border-radius: 5px;
+  text-transform: uppercase;
+}
+dialog a svg {
+  width: 46px;
+  flex: none;
+}
+dialog canvas {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  margin: 10px 0;
+}
+@media (hover: hover) {
+  button:not(:disabled):hover,
+  dialog a:hover {
+    filter: brightness(0.94);
+    text-decoration: underline;
+  }
+}
+@media (max-width: 680px) {
+  #hint {
+    display: none;
+  }
+  #tracks {
+    border-top: 1px solid var(--line);
+    width: 100%;
+    justify-content: center;
+  }
+  #draw {
+    padding: 2px 5px;
+    gap: 1px;
+  }
+  #draw button {
+    flex: 1;
+  }
+  #tracks svg {
+    width: 19px;
+  }
+  #hud,
+  #progress,
+  #score {
+    font-size: 11px;
+  }
+  #hud {
+    left: 7px;
+    right: 7px;
+  }
+}
+@media (max-width: 680px) and (max-height: 740px) {
+  main {
+    padding-top: 6px;
+  }
+  .intro {
+    margin: 9px 0;
+    gap: 8px;
+  }
+  #sub {
+    display: none;
+  }
+  #daily {
+    min-height: 44px;
+    padding: 2px 8px;
+  }
+  #daily strong {
+    font-size: 14px;
+  }
+  #daily small {
+    font-size: 11px;
+  }
+  #tools button {
+    min-height: 44px;
+  }
+  footer {
+    padding: 4px 8px;
+    gap: 3px;
+  }
+}
+@media (min-width: 681px) {
+  main {
+    width: min(94%, 1000px);
+    padding-top: 22px;
+  }
+  #draw {
+    justify-content: space-between;
+    padding: 10px 14px;
+  }
+  #daily {
+    width: auto;
+    transform: rotate(1.5deg);
+    padding: 9px 15px;
+  }
+  #daily strong {
+    font-size: 18px;
+  }
+  .intro {
+    margin: 26px 0 21px;
+  }
+  .intro > div {
+    flex: 1;
+    min-width: 0;
+  }
+  #go {
+    width: auto;
+    min-width: 220px;
+  }
+  footer {
+    padding: 12px 16px;
+    gap: 18px;
+  }
+  #tools button,
+  #race button {
+    font-size: 15px;
+    padding: 7px 11px;
+  }
+  #msg {
+    font-size: 14px;
+  }
+  #exports {
+    justify-content: flex-start;
+  }
+  #rank,
+  #host,
+  #join {
+    flex: none;
+    width: auto;
+    padding: 8px 24px;
+  }
+  #more {
+    margin-left: auto;
+    width: auto;
+  }
+  #more[open] {
+    width: 100%;
+  }
+  #more summary {
+    padding: 0 12px;
+  }
+  #progress {
+    margin-left: auto;
+  }
+  #race {
+    gap: 12px;
+    padding: 8px 16px;
+  }
+}

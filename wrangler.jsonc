@@ -1,0 +1,9 @@
+{
+  "name": "doodle-derby",
+  "main": "server.js",
+  "compatibility_date": "2026-10-01",
+  "assets": {"directory": "./public", "run_worker_first": ["/api/*"]},
+  "durable_objects": {"bindings":[{"name":"DERBY","class_name":"Derby"}]},
+  "migrations": [{"tag":"v1","new_sqlite_classes":["Derby"]}],
+  "ratelimits": [{"name":"POSTS","namespace_id":"73492","simple":{"limit":20,"period":60}}]
+}

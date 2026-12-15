@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Doodle Derby</title>
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23d6ff55' stroke='%23201f30' stroke-width='2'/%3E%3Cpath d='M7 12h6v9H7zM19 12h6v9h-6z' fill='%23201f30'/%3E%3C/svg%3E"
+  />
+  <meta
+    name="description"
+    content="Sketch a creature, watch it learn to run, and challenge a friend. One new track challenge every day."
+  />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:title" content="Doodle Derby · Can your doodle outrun mine?" />
+  <meta
+    property="og:description"
+    content="Draw a creature. Give it 30 generations. Race the world."
+  />
+  <meta property="og:image" content="https://doodle-derby.baton-lfg.workers.dev/derby.png" />
+  <link rel="stylesheet" href="style.css" />
+  <body>
+    <main>
+      <header class="mast">
+        <div class="logo"><span>◉◉</span>Doodle Derby</div>
+        <button id="league" hidden>
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="#ffcf49"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M6 6H2Q2 13 8 13M18 6H22Q22 13 16 13M6 3H18V8Q18 16 12 16T6 8Z M12 16V21M7 21H17"
+            />
+          </svg>
+          Leaderboard
+        </button>
+      </header>
+      <div id="invite" role="status" hidden></div>
+      <div class="intro">
+        <div>
+          <h1 id="title">Draw. Evolve. Race!</h1>
+          <p id="sub">Sketch a creature and watch it teach itself to run.</p>
+        </div>
+        <button id="daily" aria-pressed="false">
+          <span class="ticket">★</span
+          ><span
+            ><strong id="ticketTitle">Daily challenge</strong
+            ><small id="rules">12 joints · 30 generations</small></span
+          ><span aria-hidden="true">↗</span>
+        </button>
+      </div>
+      <div id="setup">
+        <input id="name" type="hidden" value="Pinchy" />
+        <select id="course" hidden aria-label="Course">
+          <option value="meadow">Sunny Meadow</option>
+          <option value="hills">Rolling Hills</option>
+          <option value="blocks">Hurdle Park</option>
+        </select>
+        <label id="saved" hidden
+          >Race against
+          <select id="rival"></select
+          ><span id="status"></span
+        ></label>
+      </div>
+      <section>
+        <nav id="draw">
+          <div class="group">
+            <button data-i="0" aria-pressed="true">Crab</button><button data-i="1">Worm</button
+            ><button data-i="2">Star</button>
+          </div>
+          <div class="group" id="tracks">
+            <button data-track="meadow" aria-pressed="true">
+              <svg viewBox="0 0 28 18"><path fill="#a5df65" d="M1 16V9Q7 4 15 9L27 8V16Z" /></svg
+              >Meadow
+            </button>
+            <button data-track="hills">
+              <svg viewBox="0 0 28 18"><path fill="#c6a7ff" d="M1 16Q6 -5 14 8Q25 -1 27 16Z" /></svg
+              >Hills
+            </button>
+            <button data-track="blocks">
+              <svg viewBox="0 0 28 18">
+                <path fill="#ff975a" d="M1 16V11H6V3H11V11H17V6H22V11H27V16Z" /></svg
+              >Hurdles
+            </button>
+          </div>
+        </nav>
+        <nav id="race" hidden>
+          <button id="edit">← Edit</button><button id="pause">Pause</button
+          ><span id="progress"></span><span id="score"></span>
+        </nav>
+        <div id="stage">
+          <canvas
+            id="view"
+            aria-label="Draw connected strokes, or select a sample creature"
+          ></canvas>
+          <div id="hud"><output id="joints"></output><a id="target" hidden></a></div>
+          <div id="hint" aria-hidden="true">
+            Draw a leg!<svg viewBox="0 0 88 46"><path d="M86 2Q74 40 4 33M15 23L4 33L17 42" /></svg>
+          </div>
+          <div id="result" role="status" hidden></div>
+        </div>
+        <footer>
+          <div id="tools"><button id="undo">↶ Undo</button><button id="clear">Clear</button></div>
+          <div id="msg" role="status"></div>
+          <button id="go">Bring to life ↗</button>
+        </footer>
+      </section>
+      <div id="exports" hidden>
+        <button id="join" hidden>Join live race</button><button id="rank" hidden>Post score</button>
+        <button id="host" hidden>Copy ghost link</button>
+        <details id="more">
+          <summary>More options</summary>
+          <div id="mode">
+            <button id="live">Live</button><button id="first">First steps</button
+            ><button id="jump">Biggest leap</button><button id="keep">Save racer</button
+            ><button id="movie">Export video</button><button id="save">Save replay</button
+            ><button id="next">Next race →</button>
+          </div>
+        </details>
+      </div>
+      <p id="goal" hidden></p>
+      <div role="status" id="note"></div>
+      <div id="record"></div>
+      <aside>
+        <details>
+          <summary>How does it learn?</summary>
+          <p>
+            Each line becomes a chain of springs. The body gently pulls back toward your drawing. A
+            tiny neural controller turns a rhythmic signal into muscle contractions. Gravity and
+            ground friction determine where the creature goes. Each generation tests 24 new
+            controllers, keeps four strong performers and mutates them. The score measures how far
+            the average joint moves right in three seconds after settling. One body length equals
+            the longest side of the original drawing’s bounding box. Tumbling counts too. The dotted
+            line marks the other lane’s finishing distance. Save a racer to keep its shape and
+            trained controller in this browser. On a new course it uses the same controller without
+            retraining. First steps shows generation 1. Biggest leap replays the largest gain
+            between consecutive generations. A medal rewards distance on each course. Daily
+            evolution gives everyone the same course and random seed for 30 generations. Use up to
+            12 joints and try as many designs as you like. The daily board resets at midnight UTC.
+            House racers are built-in opponents on the three playground tracks. Posting and sharing
+            use your best trained run. Video and replay exports capture the selected heat.
+          </p>
+        </details>
+      </aside>
+    </main>
+    <dialog id="arena" aria-labelledby="heading">
+      <header>
+        <h2 id="heading"></h2>
+        <button id="dismiss">Close</button>
+      </header>
+      <div id="panel"></div>
+      <p id="notice" role="status"></p>
+    </dialog>
+    <script src="engine.js"></script>
+    <script src="app.js"></script>
+    <script src="online.js"></script>
+  </body>
+</html>
